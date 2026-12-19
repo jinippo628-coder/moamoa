@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-title" content="규다미 뫄뫄💜">
 <meta name="theme-color" content="#0f131d">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=3">
-<title>규다미 전용 뫄뫄💜 v2.6</title>
+<title>규다미 전용 뫄뫄💜 v2.7</title>
 <style>
 
     :root {
@@ -635,7 +635,7 @@
       <div class="title-group">
         <span style="font-size: 18px;">🍁</span>
         <span class="game-title">규다미 전용 뫄뫄💜</span>
-        <span style="font-size: 10px; background: rgba(167,139,250,0.22); color: #c4b5fd; padding: 1.5px 5px; border-radius: 4px; font-weight: 800; margin-left: 2px;">v2.6</span>
+        <span style="font-size: 10px; background: rgba(167,139,250,0.22); color: #c4b5fd; padding: 1.5px 5px; border-radius: 4px; font-weight: 800; margin-left: 2px;">v2.7</span>
       </div>
 
       <div class="score-badge-group">
@@ -674,9 +674,9 @@
           <span>🎲 교체</span>
           <span class="ability-badge" id="badgeReroll">0/7</span>
         </button>
-        <button class="ability-btn bomb-btn" id="btnBomb" title="4×4 범위 제거 (1판당 1번)">
+        <button class="ability-btn bomb-btn" id="btnBomb" title="4×4 범위 제거 (1판당 2번)">
           <span>💣 폭탄</span>
-          <span class="ability-badge" id="badgeBomb">1/1</span>
+          <span class="ability-badge" id="badgeBomb">2/2</span>
         </button>
       </div>
     </div>
@@ -902,7 +902,7 @@
   let placedCount = 0;
   let gamesPlayed = 0;
 
-  let abilities = { dot: 0, reroll: 0, bomb: 1 };
+  let abilities = { dot: 0, reroll: 0, bomb: 2 };
   let currentMode = null; // 'DOT_MODE', 'REROLL_MODE', 'BOMB_MODE', null
   let isClearing = false;
 
@@ -963,11 +963,11 @@
     PIECES_DEF.forEach(p => {
       let weight = 10;
       if (p.cellCount <= 4) {
-        weight = stage === 1 ? 68 : stage === 2 ? 48 : stage === 3 ? 34 : stage === 4 ? 22 : 16;
+        weight = stage === 1 ? 72 : stage === 2 ? 60 : stage === 3 ? 50 : stage === 4 ? 42 : 35;
       } else if (p.cellCount <= 6) {
-        weight = stage === 1 ? 27 : stage === 2 ? 40 : stage === 3 ? 44 : stage === 4 ? 42 : 36;
+        weight = stage === 1 ? 25 : stage === 2 ? 33 : stage === 3 ? 38 : stage === 4 ? 40 : 42;
       } else {
-        weight = stage === 1 ? 5 : stage === 2 ? 12 : stage === 3 ? 22 : stage === 4 ? 36 : 48;
+        weight = stage === 1 ? 3 : stage === 2 ? 7 : stage === 3 ? 12 : stage === 4 ? 18 : 23;
       }
       for (let i = 0; i < weight; i++) pool.push(p);
     });
@@ -1394,7 +1394,7 @@
 
     badgeDot.textContent = `${abilities.dot}/7`;
     badgeReroll.textContent = `${abilities.reroll}/7`;
-    badgeBomb.textContent = `${abilities.bomb}/1`;
+    badgeBomb.textContent = `${abilities.bomb}/2`;
 
     btnDot.disabled = abilities.dot <= 0;
     btnReroll.disabled = abilities.reroll <= 0;
@@ -1668,7 +1668,7 @@
     }
   }
 
-  /* --- 💣 Bomb Item: clears a 4×4 area centred on the aimed cell (once per game) --- */
+  /* --- 💣 Bomb Item: clears a 4×4 area centred on the aimed cell (twice per game) --- */
   let bombHighlightCells = [];
 
   /* 단일 기준: dr/dc -1..2 (4×4)를 보드 경계에 맞춰 잘라낸다.
@@ -1783,7 +1783,7 @@
       return;
     }
 
-    abilities.bomb = 0;
+    abilities.bomb = Math.max(0, abilities.bomb - 1);
     currentMode = null;
     bombTouch = null;
     isClearing = true;
@@ -1893,7 +1893,7 @@
     totalLines = 0;
     placedCount = 0;
     lastKnownStage = 1;
-    abilities = { dot: 0, reroll: 0, bomb: 1 };
+    abilities = { dot: 0, reroll: 0, bomb: 2 };
     currentMode = null;
     isClearing = false;
     bombTouch = null;
